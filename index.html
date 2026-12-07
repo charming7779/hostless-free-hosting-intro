@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Hostless 免费托管介绍</title>
+    <style>
+      :root {
+        --bg: #f7f8f6;
+        --surface: #ffffff;
+        --surface-2: #eef1ec;
+        --ink: #17211a;
+        --ink-soft: #47564c;
+        --line: #d8ded6;
+        --accent: #0e7a4f;
+        --accent-ink: #ffffff;
+        --accent-soft: #e2f2e9;
+        --warn-bg: #fdf3e0;
+        --warn-ink: #7a5410;
+        --warn-line: #ecd9ac;
+        --code-bg: #14201a;
+        --code-ink: #d9e8dd;
+        --radius: 10px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e130f;
+          --surface: #161d17;
+          --surface-2: #1d261e;
+          --ink: #e6ede7;
+          --ink-soft: #a7b5ab;
+          --line: #2c382d;
+          --accent: #3ecf8e;
+          --accent-ink: #0b1510;
+          --accent-soft: #173527;
+          --warn-bg: #2c2410;
+          --warn-ink: #ecc97e;
+          --warn-line: #57471d;
+          --code-bg: #0a0f0b;
+          --code-ink: #cfe3d4;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+      }
+      .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+      main { max-width: 760px; margin: 0 auto; padding: 28px 18px 56px; }
+
+      /* ---------- lead ---------- */
+      .lead { padding: 10px 0 4px; }
+      .lead .brand {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 15px; letter-spacing: .02em; color: var(--accent); font-weight: 700;
+      }
+      h1 { font-size: 30px; line-height: 1.25; margin: 10px 0 12px; font-weight: 800; }
+      .lead p { color: var(--ink-soft); margin: 0 0 14px; font-size: 16.5px; }
+      .verdict {
+        display: flex; gap: 12px; align-items: flex-start;
+        background: var(--accent-soft); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 14px 16px; margin: 18px 0 6px;
+      }
+      .verdict .tick {
+        flex: none; width: 26px; height: 26px; border-radius: 50%;
+        background: var(--accent); color: var(--accent-ink);
+        display: grid; place-items: center; font-size: 15px; font-weight: 800; margin-top: 2px;
+      }
+      .verdict strong { display: block; font-size: 17px; }
+      .verdict span { color: var(--ink-soft); font-size: 14.5px; }
+      .countdown { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent); }
+
+      /* ---------- sections ---------- */
+      section { margin-top: 38px; }
+      h2 { font-size: 20px; margin: 0 0 6px; font-weight: 800; }
+      h2 .no {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        color: var(--accent); font-size: 15px; margin-right: 8px;
+      }
+      .sub { color: var(--ink-soft); margin: 0 0 16px; font-size: 15px; }
+
+      /* spec compare */
+      .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .plan {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 16px;
+      }
+      .plan.now { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+      .plan .tag {
+        display: inline-block; font-size: 12.5px; font-weight: 700;
+        padding: 2px 9px; border-radius: 999px; margin-bottom: 10px;
+      }
+      .plan.now .tag { background: var(--accent); color: var(--accent-ink); }
+      .plan.later .tag { background: var(--surface-2); color: var(--ink-soft); }
+      .plan h3 { margin: 0 0 10px; font-size: 16px; }
+      .plan ul { margin: 0; padding: 0; list-style: none; }
+      .plan li {
+        display: flex; justify-content: space-between; gap: 10px;
+        padding: 7px 0; border-top: 1px dashed var(--line); font-size: 14.5px;
+      }
+      .plan li:first-child { border-top: none; }
+      .plan li b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .plan li span { color: var(--ink-soft); }
+
+      /* capability list */
+      .caps { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .cap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+      .cap h3 { margin: 0 0 4px; font-size: 15.5px; }
+      .cap p { margin: 0; color: var(--ink-soft); font-size: 14px; }
+
+      /* steps */
+      ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+      ol.steps li {
+        counter-increment: step; position: relative;
+        padding: 12px 0 12px 46px; border-top: 1px solid var(--line);
+      }
+      ol.steps li:first-child { border-top: none; }
+      ol.steps li::before {
+        content: counter(step);
+        position: absolute; left: 0; top: 12px;
+        width: 30px; height: 30px; border-radius: 8px;
+        background: var(--surface-2); color: var(--accent);
+        font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700;
+        display: grid; place-items: center; font-size: 15px;
+      }
+      ol.steps b { display: block; font-size: 15.5px; }
+      ol.steps span { color: var(--ink-soft); font-size: 14.5px; }
+      ol.steps code {
+        font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px;
+        background: var(--surface-2); padding: 1px 6px; border-radius: 5px;
+      }
+
+      /* notes */
+      .notes { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: var(--radius); padding: 14px 18px; }
+      .notes ul { margin: 0; padding-left: 20px; color: var(--warn-ink); font-size: 14.5px; }
+      .notes li { margin: 5px 0; }
+      .notes li b { font-weight: 700; }
+
+      /* forward block */
+      .forward { background: var(--code-bg); border-radius: var(--radius); padding: 18px; }
+      .forward pre {
+        margin: 0; white-space: pre-wrap; word-break: break-word;
+        color: var(--code-ink); font-family: inherit; font-size: 14.5px; line-height: 1.7;
+      }
+      .forward .row { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+      button.copy {
+        min-height: 40px; padding: 8px 20px; border: none; cursor: pointer;
+        background: var(--accent); color: var(--accent-ink);
+        border-radius: 8px; font-size: 15px; font-weight: 700; font-family: inherit;
+      }
+      button.copy:active { transform: translateY(1px); }
+      .copied { color: var(--accent); font-size: 14px; font-weight: 700; visibility: hidden; }
+
+      /* links / footer */
+      .links { display: flex; flex-wrap: wrap; gap: 10px; }
+      .links a {
+        display: inline-flex; align-items: center; min-height: 40px;
+        padding: 6px 16px; border: 1px solid var(--line); border-radius: 8px;
+        background: var(--surface); color: var(--ink); text-decoration: none; font-size: 14.5px; font-weight: 600;
+      }
+      .links a:hover { border-color: var(--accent); color: var(--accent); }
+      footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 13px; }
+      footer a { color: var(--accent); }
+
+      @media (max-width: 560px) {
+        h1 { font-size: 25px; }
+        .compare, .caps { grid-template-columns: 1fr; }
+        main { padding: 20px 14px 48px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- Lead -->
+      <div class="lead">
+        <div class="brand">hostless.cloud</div>
+        <h1>Hostless：不用绑卡的免费托管，现在还能领</h1>
+        <p>
+          Hostless 是一个代码托管部署平台：把 GitHub 仓库连上，推送代码就自动构建、部署，
+          自带 HTTPS 证书和全球 CDN。它有个 $0 的免费档，不用绑信用卡，
+          静态网站免费托管，还附带一个常驻运行的小应用、一个后台任务和一个定时任务。
+        </p>
+        <div class="verdict">
+          <div class="tick">✓</div>
+          <div>
+            <strong>结论：能搞，免费档还在，不用绑卡</strong>
+            <span>
+              官方已宣布 12 月 10 日换新套餐，免费档会缩到 0.3 核 / 512MB，静态站仍免费（免绑卡最多 5 个）。<span id="cd-wrap">距生效还有 <span class="countdown" id="cd">…</span></span>趁新套餐还没生效，现在注册还能先用上 0.5 核 / 1GB 的现行额度（以官网注册页为准）；但存量账号之后也会按各自账单周期迁到新套餐，老配置不是永久锁定的——趁现在先领一个不亏。
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specs -->
+      <section>
+        <h2><span class="no">01</span>免费档给多少</h2>
+        <p class="sub">免费档的资源是整个账号共享一个池子，所有项目一起用。下面是新旧两档的对照：</p>
+        <div class="compare">
+          <div class="plan now">
+            <span class="tag">老免费档 · 11 月开通时</span>
+            <h3>老免费档 · $0</h3>
+            <ul>
+              <li><span>CPU</span><b>0.5 核</b></li>
+              <li><span>内存</span><b>1 GB</b></li>
+              <li><span>磁盘</span><b>512 MB</b></li>
+              <li><span>静态网站</span><b>不限量</b></li>
+              <li><span>绑卡要求</span><b>不用绑卡</b></li>
+              <li><span>应用休眠</span><b>不休眠、无冷启动</b></li>
+            </ul>
+          </div>
+          <div class="plan later">
+            <span class="tag">12 月 10 日起</span>
+            <h3>新免费档 · $0</h3>
+            <ul>
+              <li><span>CPU</span><b>0.3 核</b></li>
+              <li><span>内存</span><b>512 MB</b></li>
+              <li><span>磁盘</span><b>512 MB</b></li>
+              <li><span>静态网站</span><b>最多 5 个</b></li>
+              <li><span>绑卡要求</span><b>加卡才不限量</b></li>
+              <li><span>应用休眠</span><b>不休眠、无冷启动</b></li>
+            </ul>
+          </div>
+        </div>
+        <p class="sub" style="margin-top:12px;">过渡说明：左表是 11 月开通时的老免费档；官网现已提前挂出新套餐页面，现在新注册拿到的额度以官网为准。新套餐生效后，存量账号会在各自账单周期结束时迁过去，没有「永久锁定老配置」这回事；准确迁移时间以官方通知和账号里的套餐页为准。</p>
+      </section>
+
+      <!-- Capabilities -->
+      <section>
+        <h2><span class="no">02</span>免费档能干什么</h2>
+        <p class="sub">不只是放静态页，小项目整套都能跑：</p>
+        <div class="caps">
+          <div class="cap">
+            <h3>静态网站</h3>
+            <p>个人主页、博客、文档站、前端项目，走全球 CDN 分发，自动配 HTTPS，支持绑定自己的域名。静态站免费、不占应用的资源池；数量上免绑卡最多 5 个，加卡后不限量。</p>
+          </div>
+          <div class="cap">
+            <h3>常驻小应用</h3>
+            <p>免费档含一个一直在线的应用（API、小工具、机器人后端都行），不休眠、没有冷启动，第一个请求不用等。</p>
+          </div>
+          <div class="cap">
+            <h3>后台任务 + 定时任务</h3>
+            <p>各含一个：后台 Worker 处理异步活，Cron 定时跑脚本，比如定时抓取、定时提醒。</p>
+          </div>
+          <div class="cap">
+            <h3>数据库</h3>
+            <p>带一个托管数据库，不过期，够小项目存数据用。代码或 Dockerfile 都能部署，React、Vue、Astro、Vite 等框架都支持。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Steps -->
+      <section>
+        <h2><span class="no">03</span>怎么领，四步</h2>
+        <p class="sub">全程不用填卡，几分钟搞定：</p>
+        <ol class="steps">
+          <li>
+            <b>打开官网，用 GitHub 账号登录</b>
+            <span>访问 <span class="mono">hostless.cloud</span>，点注册，直接用 GitHub 授权登录，不用绑信用卡。</span>
+          </li>
+          <li>
+            <b>新建一个项目（Project）</b>
+            <span>登录后创建一个项目，后面站点和应用都放在项目里管理。</span>
+          </li>
+          <li>
+            <b>添加 Site，连上 GitHub 仓库</b>
+            <span>在项目里添加一个 Site，授权并选择要部署的仓库和分支。</span>
+          </li>
+          <li>
+            <b>推送代码，自动上线</b>
+            <span>之后每次 <code>git push</code> 都会自动构建部署，生成 <span class="mono">*.hostless.site</span> 地址，自带 HTTPS；也可以再绑自己的域名。</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Notes -->
+      <section>
+        <h2><span class="no">04</span>领之前知道这几件事</h2>
+        <div class="notes">
+          <ul>
+            <li><b>新套餐时间点：</b>2026 年 12 月 10 日生效；存量账号按各自账单周期陆续迁移，老配置不会永久保留，准确时间看账号里的官方通知。</li>
+            <li><b>一个邮箱只能开一个免费账号</b>，别想着多开薅量。</li>
+            <li><b>资源是全账号共享的：</b>免费档的 CPU / 内存是所有项目加起来一起用，适合个人小项目，别拿来跑重活。</li>
+            <li><b>静态站是最划算的部分：</b>所有套餐都免费、不占应用的资源池；数量上免绑卡最多 5 个站，加卡后不限量。</li>
+            <li><b>要更多配置：</b>付费档 Lite $5/月起（0.5 核 / 1GB / 5GB 盘），用多少再说，先白嫖免费档足够。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Forward text -->
+      <section>
+        <h2><span class="no">05</span>转发文案</h2>
+        <p class="sub">下面这段可以直接复制发给朋友：</p>
+        <div class="forward">
+          <pre id="fwd-text">免费静态网站托管：Hostless（hostless.cloud），不用绑卡。
+
+注册用 GitHub 账号登录就行，建个项目，添加一个 Site，连上你的 GitHub 仓库，推送代码就自动部署，带 HTTPS 和 CDN。免费档 0 美元，含一个常驻小应用、一个后台任务、一个定时任务和静态站。
+
+注意：12 月 10 日起换新套餐，免费档缩到 0.3 核 / 512MB，静态站仍免费（免绑卡最多 5 个，加卡不限量），想领趁早。一个邮箱只能开一个免费账号。</pre>
+          <div class="row">
+            <button class="copy" id="copy-btn" type="button">复制这段话</button>
+            <span class="copied" id="copied-tip">已复制 ✓</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Links -->
+      <section>
+        <h2><span class="no">06</span>官方链接</h2>
+        <div class="links">
+          <a href="https://hostless.cloud/" target="_blank" rel="noopener">官网 hostless.cloud</a>
+          <a href="https://docs.hostless.cloud/billing/account-plans" target="_blank" rel="noopener">新套餐说明（文档）</a>
+          <a href="https://blog.hostless.cloud/posts/introducing-hostless-account-plans" target="_blank" rel="noopener">官方公告：新套餐介绍</a>
+        </div>
+      </section>
+
+      <footer>
+        数据来源：Hostless 官网与官方博客（2026 年 12 月初查阅）。套餐细节以
+        <a href="https://hostless.cloud/" target="_blank" rel="noopener">官网</a> 最新页面为准。
+      </footer>
+    </main>
+
+    <script>
+      // Countdown to the new-plan switch (Dec 10, 2026).
+      (function () {
+        var target = new Date(2026, 11, 10, 0, 0, 0);
+        var now = new Date();
+        var el = document.getElementById('cd');
+        var wrap = document.getElementById('cd-wrap');
+        var diff = target - now;
+        if (diff <= 0) {
+          wrap.textContent = '新套餐已经生效，新注册按新免费档执行。';
+          return;
+        }
+        var days = Math.floor(diff / 86400000);
+        var hours = Math.floor((diff % 86400000) / 3600000);
+        el.textContent = days > 0 ? (days + ' 天 ' + hours + ' 小时。') : (hours + ' 小时。');
+      })();
+
+      // Copy the forward text.
+      (function () {
+        var btn = document.getElementById('copy-btn');
+        var tip = document.getElementById('copied-tip');
+        btn.addEventListener('click', function () {
+          var text = document.getElementById('fwd-text').innerText;
+          function done() {
+            tip.style.visibility = 'visible';
+            setTimeout(function () { tip.style.visibility = 'hidden'; }, 2000);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+          } else { fallback(); }
+          function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
